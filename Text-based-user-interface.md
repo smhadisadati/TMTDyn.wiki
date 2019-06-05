@@ -14,7 +14,6 @@ The following table shows the different elements of the package text-based user-
 ![Interface 2](http://smhadisadati.com/wp-content/uploads/2019/06/interface2.png)
 ![Interface 3](http://smhadisadati.com/wp-content/uploads/2019/06/interface3.png)
 
-
 The interface of our package, or more broadly a HLL or DSL, need to be fluent, i.e. it has a human language-like flow.
 Properly named elements and utilizing a human language-like structure are the necessary considerations to this end.
 Use of method completion, where suggestions are provided to complete a syntax, or a dynamic language environment, where an agent can interpret the intention of the user from a less strict syntaxes structure, are the more advanced steps toward a fluent user interface.
@@ -36,7 +35,7 @@ The numeric values remain constant speeding up the derivation, function optimiza
 "par.var" contains the numeric values for "par.sym" to be set after EOM derivation, e.g. for numerical simulation.
 For example, if we want to derive the EOM for our simple example which gives us flexibility to change the structural parameters ("l_0, m_1, I_1"), input ("f_{u_3},tau_{u_2}"), or control ("u_{c_z},u_{c_theta}") values later, we can use the following syntax in Matlab language
 
-44
+![Eq. 44](http://smhadisadati.com/wp-content/uploads/2019/06/eq44.png)
 
 Then "par.var" stores the numeric values for "par.sym" that can be changed before or during numerical simulation.
 
@@ -68,7 +67,7 @@ A "n_d x 1" column vector is assigned to each parameter that each row stores the
 We follow the convention throughout this paper, that individual values for mesh elements are stored in a different column of a vector or matrix, except for "I" that becomes a "3 x 3 x n_d" cube variable.
 For our simple example we can write
 
-45
+![Eq. 45](http://smhadisadati.com/wp-content/uploads/2019/06/eq45.png)
 
 where "eye(3)" is a Matlab function that generates a "3 x 3" unit matrix.
 In case of ROM continuum elements, all the fields present differential values with "per unit length" unit.
@@ -82,7 +81,7 @@ It can define a mesh too if it is connected to multiple instances of a "body", i
 "rom" has one filed "order" setting the ROM polynomial order ("n_r") that should be defined (SBD).
 If the ROM with a 1st-order polynomial is considered to model our simple example, we write
 
-46
+![Eq. 46](http://smhadisadati.com/wp-content/uploads/2019/06/eq46.png)
 
 Otherwise, we do not need to define it.
 
@@ -95,7 +94,7 @@ There is a single joint in our simple example that connects the beam to the grou
 As in Appendix 4, we can leave "joint(1).first" undefined since its default value is zero, i.e. the joint first end is connected to the ground.
 For the joint other end, depending on the chosen modeling approach, we write
 
-47
+![Eq. 47](http://smhadisadati.com/wp-content/uploads/2019/06/eq47.png)
 
 In the case of a "1 x n_d+1" vector, i) the "joint" creates a mesh with "n_d" elements if "joint" is in MK, and ii) it connects to instances of the body defined in "2:n_d+1" elements if "joint" is not in MK.
 "joint" cannot be a ROM when defining a mesh.
@@ -115,22 +114,22 @@ In the case of SRL, EBR, and EBA there are two transformations ("n_t=2") for the
 However, the way the DOFs are defied is the key element that distinguishes between the four presented kinematic models.
 For the SRL case, we have transformation "epsilon_0" along local "z"-axis, followed by a rotation "alpha_{0_2}" around reference frame "y"-axis,
 
-48
+![Eq. 48](http://smhadisadati.com/wp-content/uploads/2019/06/eq48.png)
 
 The EBR case is similar but with a translational strain "epsilon_0" along local "z"-axis, followed by a bending strain "alpha_{0_2}" around reference frame "y"-axis,
 
-49
+![Eq. 49](http://smhadisadati.com/wp-content/uploads/2019/06/eq49.png)
 
 The EBA defines the general translation and rotation (expressed with quaternions) of a free mass in 2D space,
 
-50
+![Eq. 50](http://smhadisadati.com/wp-content/uploads/2019/06/eq50.png)
 
 Note that a unit quaternion is used, resulting in a system with three DOFs "[x_1,z_1,Q_{r_2}]".
 Alternatively, a non-unit quaternion can be used as "joint(1).tr(1).rot=[inf,0,inf,0];" resulting in a system with four DOFs "[x_1,z_1,Q_{0_1},Q_{r_{1_2}}]".
 
 In the ROM case, "join" have only one transformation ("n_t=1") that defines the free directions of the curvilinear frame
 
-51
+![Eq. 51](http://smhadisadati.com/wp-content/uploads/2019/06/eq51.png)
 
 Here, unit or non-unit quaternions should be used to define the curve bending/torsional DOF.
 Similar to the EBA case, the system may have three or four DOFs depending on our choice of quaternion representation of rotation.
@@ -148,7 +147,8 @@ It is also bidirectional without a compression ratio.
 So we can leave most of the "dof" elements undefined.
 The beam stiffness acts in parallel to these states for SRL and EBR models, where for the elements in "q" with the order that they are appeared in "tr(1)", we have
 
-52
+![Eq. 52-1](http://smhadisadati.com/wp-content/uploads/2019/06/eq52-1.png)
+![Eq. 52-2](http://smhadisadati.com/wp-content/uploads/2019/06/eq52-2.png)
 
 The above syntax changes slightly for EBA model where there is no physical stiffness and damping that act parallel to the system states.
 So we leave all the elements of "joint(1).dof(1)" undefined.
@@ -161,7 +161,7 @@ In the case of our simple example with ROM, we leave all the elements of "joint(
 Any number of points along the beam can be used to define the initial shape of the polynomial curve.
 As a general rule, we may use "(1:n_r)l_m" for initially straight curve as
 
-53
+![Eq. 53](http://smhadisadati.com/wp-content/uploads/2019/06/eq53.png)
 
 where the 1st and 3rd DOFs remain zero along the curve initial shape.
 The code automatically adds the base point "rho_{(s=0)}=[0,0,0]" to the above set of points.
@@ -188,7 +188,8 @@ If a row vector is assigned for a mesh "joint", same values are assigned to all 
 For our simple example, in the case of EBA, an Euler-Bernoulli beam connects "m_1" ("joint(2).second=1") to the ground (there is no need to define "joint(2).first" element.).
 This is defined using a linking "joint(2)" as
 
-54
+![Eq. 54-1](http://smhadisadati.com/wp-content/uploads/2019/06/eq54-1.png)
+![Eq. 54-2](http://smhadisadati.com/wp-content/uploads/2019/06/eq54-2.png)
 
 Note that, although the model is a planar model, we defined the linking beam "joint" as a 3D link.
 
@@ -217,7 +218,7 @@ Also "fixed" field is ignored for a ROM "joint".
 
 For the constrained dynamic model, we need to define a constraint "joint" ("joint(3)" for ROM, or "joint(2)" for SRL, EBR, and ROM) that defines a constraint between the beam tip ("body(1)") and the ground and controls the tip vertical position "z_1" and angle "theta_1" as
 
-55
+![Eq. 55](http://smhadisadati.com/wp-content/uploads/2019/06/eq55.png)
 
 where "u_c" is the control term, e.g. PID term, to be updated in the "int_mid_step.m" file for each time step during the numerical simulation.
 
@@ -253,7 +254,7 @@ When a ROM "body" is set as "refbody", the axial position of the local frame sho
 The external tip load in our simple example are exerted at "body(1)" but is defined in the reference frame.
 We may define it as
 
-56
+![Eq. 56](http://smhadisadati.com/wp-content/uploads/2019/06/eq56.png)
 
 Most of these fields can be left undefined or empty.
 The "check.m" module assigns the default values, formats the input matrices, and performs some simple complication checks for the parameters.
