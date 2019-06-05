@@ -40,3 +40,36 @@ These functions optimize the derived equations by searching for and collecting r
 C-mex functions are only available for structure vectors.
 The generated Matlab functions are used to debug the model and code, by setting "par.equil", "par.dyn", and "par.modal" to 1.
 Once the model is debugged, C-mex functions can be used for increased numeric performance, by setting "par.equil", "par.dyn", and "par.modal" to 2.
+
+**Dynamic System Analysis & Post-Processing**
+
+The system EOM are constructed using the generated functions in the previous step.
+The "save_eom_mex.m" module generates the EOM for dynamic and static analysis.
+The system states are named "Z" consisting of the geometric states "q" and Lagrange multiplier "lambda_c" vector and their temporal derivatives.
+
+This module generates the EOM code as a string variable ("string_all") and stores it as a Matlab function file, using the Matlab "fprintf" function.
+The module calls "fj_k", "fj_vd", and "fj_in" to account for the compliance and inputs in parallel to the system states.
+Then it iterates through all the "mass" vector elements and generates a piece of code that calculates and sums up the summation over all the masses in the system.
+The code performs a spatial integration if the "mass" is a ROM element based on its corresponding element in "rom.mass".
+Then it generates the necessary code for the linking joints in "sprdmp", external loads in "loads", and constraints in the "cnst" structure vectors.
+Finally, the code to calculate the system EOM is added to "string_all".
+The differential terms are omitted for static equilibrium analysis.
+"string_all" is written in "EOM.m" file for dynamic simulation and in "EOM_eq.m" for static analysis.
+
+A C-Mex function is generated for each of the above Matlab functions.
+A similar module ("save_modal_mex.m") generates necessary equations for linear modal analysis based on the system linearized EOM.
+The generated functions are stored in the "EOM_modal.m" file.
+"par.equil", "par.modal", and "par.dyn" values control if an analysis is performed and which generated function is used.
+
+Static equilibrium analysis is used to solve for the static model of a system or initial equilibrium point before a dynamic simulation.
+If "par.equil" is not zero, the "equil.m" module is used to solve the system static equilibrium.
+Matlab's "fsolve" function is used to solve the static equilibrium problem.
+"EOM_eq.m" is used if "par.equil=1", otherwise C-mex function is used.
+The "dyn_sim.m" module is used to perform a dynamic simulation, if "par.dyn" is not zero.
+Matlab's "ode15s" or "ode113" functions are used to perform a numerical temporal integration, using the "EOM.m" function if "par.dyn=1" or using the generated C-mex function otherwise.
+
+The results (analysis time "t" and states "Z") are passed to the "anim.m" module to generate and record a simple animation of the results.
+The simple plots show rigid links with continuous lines, ROM continuum links with continuous line curves, and compliant joints (axial elements or beams) with dashed lines.
+"par.anim" and "par.mov" control if an animation is generated and/or recorded to a video format file.
+the "post_proc.m" module is considered to perform user-specified post-processes on the generated data.
+This file does not have any code by default.
