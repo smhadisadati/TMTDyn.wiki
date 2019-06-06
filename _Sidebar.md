@@ -6,3 +6,4 @@
 * [Examples](https://github.com/hadisdt/TMTDyn/wiki/Examples)
 * [Example 1- STIFF-FLOP continuum appendage](https://github.com/hadisdt/TMTDyn/wiki/Example-1--STIFF-FLOP-continuum-appendage)
 * [Example 2- Fabric dynamics worn by a rigid-link pendulum](https://github.com/hadisdt/TMTDyn/wiki/Example-2--Fabric-dynamics-worn-by-a-rigid-link-pendulum)
+* [References](https://github.com/hadisdt/TMTDyn/wiki/References)
