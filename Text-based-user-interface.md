@@ -1,6 +1,10 @@
 **A Simple Example**
 
 As an example, a simple single-segment beam in planar motion (2-DOF: a bending about y-axis "theta_1" and an elongation along the backbone "l") of a beam with a single element ("n_d=1" for SRL, EBR, and EBA) or expressed with a first order polynomial ("n_r=1" for ROM). is used to showcase the use of "TMTDyn" package in modeling a continuum beam based on the four presented models in [Sadati et al. 2019](https://www.researchgate.net/publication/332980482_Reduced_Order_vs_Discretized_Lumped_System_Models_with_Absolute_and_Relative_States_for_Continuum_Manipulators_Author_Names_Omitted_for_Anonymous_Review).
+Figure below shows these modeling assumptions.
+
+![Our simple example](http://smhadisadati.com/wp-content/uploads/2019/06/rods.png)
+
 We refer to this example as "our simple example" in the rest of this section.
 The figure below presents the parameters of our simple model.
 
