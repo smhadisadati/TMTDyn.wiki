@@ -1,3 +1,5 @@
+[See the code for this section here.](https://github.com/hadisdt/TMTDyn/tree/master/Latest%20Version)
+
 The discussed modeling frameworks for soft robots in [Sadati et al. 2019](https://www.researchgate.net/publication/332980482_Reduced_Order_vs_Discretized_Lumped_System_Models_with_Absolute_and_Relative_States_for_Continuum_Manipulators_Author_Names_Omitted_for_Anonymous_Review) have enabled us to incorporate their states into the traditional modeling framework of rigid body dynamics. Here, the modules of the "TMTDyn" Matlab software package are explained for the purpose of automating the derivation, simulation, and visualization of the EOM of a hybrid system.
 
 The "TMTDyn" package structure and flowchart are presented in the following figures.
