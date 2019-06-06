@@ -13,6 +13,8 @@ Where applicable, unit quaternions are used to model the systems since a rotatio
 
 **Dynamics of A Continuum Appendage**
 
+[See the code for this section here.](https://github.com/hadisdt/TMTDyn/tree/master/Samples/Rods/1.%20STIFF-FLOP)
+
 **STIFF-FLOP Continuum Appendage**
 
 A STIFF-FLOP (STIFFness controllable Flexible and Learn-able manipulator for surgical OPerations) module (Fras et al. 2015) is a pneumatic continuum appendage (figure below).
