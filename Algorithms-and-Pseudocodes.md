@@ -1,6 +1,6 @@
 [See the code for this section here.](https://github.com/hadisdt/TMTDyn/tree/master/Latest%20Version)
 
-See the pseudocode for the package modules below.
+The pseudocode for the package modules are provided below.
 
 ![Algorithm 1](http://smhadisadati.com/wp-content/uploads/2019/06/pseudo1.png)
 ![Algorithm 1](http://smhadisadati.com/wp-content/uploads/2019/06/pseudo2.png)
