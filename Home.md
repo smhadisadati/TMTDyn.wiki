@@ -1,4 +1,4 @@
-Welcome to the TMTDyn wiki, where a berief documentation is provided for the TMTDyn Matlab software package. This documentation has the following structure:
+Welcome to the TMTDyn wiki (Only for the IJRR 2020 Version of the Code), where a berief documentation is provided for the TMTDyn Matlab software package. This documentation has the following structure:
 * [Introduction](https://github.com/hadisdt/TMTDyn/wiki/Introduction)
 * [Text-based user-interface](https://github.com/hadisdt/TMTDyn/wiki/Package-structure-and-modules)
 * [Package structure and modules](https://github.com/hadisdt/TMTDyn/wiki/Package-structure-and-modules) - [see code](https://github.com/hadisdt/TMTDyn/tree/master/Latest%20Version)
